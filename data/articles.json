@@ -1,5 +1,14 @@
 [
     {
+        "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/noa-senpai-wa-tomodachi-002-1.png",
+        "date": "28 Nov 2026",
+        "categoryLabel": "Anime",
+        "title": "Noa-senpai wa Tomodachi presenta a sus protagonistas y su teaser",
+        "description": "Noa-senpai wa Tomodachi revela su primer teaser. Rina Kawaguchi y Tomoya Itō protagonizan esta comedia de oficina que llega en 2027.",
+        "href": "articulos/noa-senpai-wa-tomodachi-002.html"
+    },
+    {
         "category": "manga",
         "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/horo-beat-1.png",
         "date": "27 Nov 2026",
