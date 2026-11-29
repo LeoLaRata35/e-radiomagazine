@@ -10,6 +10,15 @@
     },
     {
         "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/zombie-sagashitemasu-02-1.png",
+        "date": "29 Nov 2026",
+        "categoryLabel": "Anime",
+        "title": "El anime #Zombie Sagashitemasu suma a Natsune Inui como Zonko en el episodio 8",
+        "description": "#Zombie Sagashitemasu presentó a Zonko con la voz de Natsune Inui en el episodio 8. Conoce su diseño oficial y el comentario de la actriz.",
+        "href": "articulos/zombie-sagashitemasu-02.html"
+    },
+    {
+        "category": "anime",
         "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/noa-senpai-wa-tomodachi-002-1.png",
         "date": "28 Nov 2026",
         "categoryLabel": "Anime",
