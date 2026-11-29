@@ -9,6 +9,15 @@
         "href": "articulos/noa-senpai-wa-tomodachi-002.html"
     },
     {
+        "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/the-eminence-in-shadow-001-1.png",
+        "date": "28 Nov 2026",
+        "categoryLabel": "Anime",
+        "title": "La película de The Eminence in Shadow llegará en mayo de 2027",
+        "description": "The Eminence in Shadow: Lost Echoes llega en mayo de 2027 con Rie Kugimiya como Minoru. Shadow regresa a un Japón devastado.",
+        "href": "articulos/the-eminence-in-shadow-001.html"
+    },
+    {
         "category": "manga",
         "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/horo-beat-1.png",
         "date": "27 Nov 2026",
