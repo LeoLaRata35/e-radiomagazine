@@ -1,6 +1,15 @@
 [
     {
         "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/ore-ga-100-nichi-de-ou-ni-naru-1-1.png",
+        "date": "30 Nov 2026",
+        "categoryLabel": "Anime",
+        "title": "Ore ga 100-nichi de Ou ni Naru se estrena el 6 de enero de 2027",
+        "description": "El anime original de Li Haolin, Ore ga 100-nichi de Ou ni Naru, llega el 6 de enero de 2027 con avance, elenco principal e imagen oficial.",
+        "href": "articulos/ore-ga-100-nichi-de-ou-ni-naru-1.html"
+    },
+    {
+        "category": "anime",
         "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/isekai-douraku-ni-akitara-01-1.png",
         "date": "29 Nov 2026",
         "categoryLabel": "Anime",
