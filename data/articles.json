@@ -1,6 +1,15 @@
 [
     {
         "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/evangelion-003-1.png",
+        "date": "30 Nov 2026",
+        "categoryLabel": "Anime",
+        "title": "Las cuatro películas de Rebuild of Evangelion llegan a Netflix el 18 de diciembre",
+        "description": "Netflix estrenará las cuatro películas de Rebuild of Evangelion el 18 de diciembre y reunirá las siete producciones de la saga.",
+        "href": "articulos/evangelion-003.html"
+    },
+    {
+        "category": "anime",
         "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/gegege-no-kitaro-11-1.png",
         "date": "30 Nov 2026",
         "categoryLabel": "Anime",
