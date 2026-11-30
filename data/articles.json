@@ -19,6 +19,15 @@
     },
     {
         "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/luppin-iii-01-1.png",
+        "date": "30 Nov 2026",
+        "categoryLabel": "Anime",
+        "title": "Lupin III Goodbye Partner se emitirá en Japón el 13 de diciembre por BS12",
+        "description": "El especial televisivo Lupin III Goodbye Partner, estrenado en 2019, volverá a emitirse en Japón el 13 de diciembre de 2026 por BS12.",
+        "href": "articulos/luppin-iii-01.html"
+    },
+    {
+        "category": "anime",
         "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/ore-ga-100-nichi-de-ou-ni-naru-1-1.png",
         "date": "30 Nov 2026",
         "categoryLabel": "Anime",
