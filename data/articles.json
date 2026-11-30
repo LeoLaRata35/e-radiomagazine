@@ -1,6 +1,15 @@
 [
     {
         "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/gegege-no-kitaro-11-1.png",
+        "date": "30 Nov 2026",
+        "categoryLabel": "Anime",
+        "title": "La quinta serie de GeGeGe no Kitaro regresa en otoño de 2027 tras 18 años",
+        "description": "La quinta serie de GeGeGe no Kitaro vuelve en otoño de 2027 con un corto que sigue el episodio 100 y el regreso de Minami Takayama.",
+        "href": "articulos/gegege-no-kitaro-11.html"
+    },
+    {
+        "category": "anime",
         "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/ore-ga-100-nichi-de-ou-ni-naru-1-1.png",
         "date": "30 Nov 2026",
         "categoryLabel": "Anime",
