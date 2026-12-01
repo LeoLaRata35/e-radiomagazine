@@ -318,13 +318,31 @@ document.addEventListener('DOMContentLoaded', () => {
     var daysEl = document.getElementById('expoCdDays');
     var clockEl = document.getElementById('expoCdClock');
     var labelEl = document.getElementById('expoCdLabel');
+    var unitEl = document.getElementById('expoCdUnit');
     var target = new Date(box.getAttribute('data-target')).getTime();
     if (isNaN(target)) return;
+
+    // Paraguay vive en UTC-3 todo el año (sin cambio de horario desde 2024)
+    var PY_OFFSET = 3 * 3600000;
+
+    // Día calendario (en hora de Paraguay) como número comparable
+    function pyDay(ms) {
+      var d = new Date(ms - PY_OFFSET);
+      return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+    }
+
+    var eventDay = pyDay(target);
 
     function pad(n) { return (n < 10 ? '0' : '') + n; }
 
     function tick() {
       var diff = target - Date.now();
+      var rest = ((diff % 86400000) + 86400000) % 86400000;
+      var clock =
+        pad(Math.floor(rest / 3600000)) + ':' +
+        pad(Math.floor(rest / 60000) % 60) + ':' +
+        pad(Math.floor(rest / 1000) % 60);
+
       if (diff <= 0) {
         box.classList.add('is-today');
         labelEl.textContent = '¡ES HOY!';
@@ -333,13 +351,20 @@ document.addEventListener('DOMContentLoaded', () => {
         clearInterval(timer);
         return;
       }
-      var days = Math.floor(diff / 86400000);
-      var rest = diff - days * 86400000;
+
+      // Días de calendario que faltan para el día del evento (5/12)
+      var days = Math.round((eventDay - pyDay(Date.now())) / 86400000);
       daysEl.textContent = String(days);
-      clockEl.textContent =
-        pad(Math.floor(rest / 3600000)) + ':' +
-        pad(Math.floor(rest / 60000) % 60) + ':' +
-        pad(Math.floor(rest / 1000) % 60);
+      clockEl.textContent = clock;
+
+      if (days <= 0) {
+        box.classList.add('is-today');
+        labelEl.textContent = '¡ES HOY!';
+        unitEl.textContent = 'EMPIEZA';
+        return;
+      }
+      unitEl.textContent = days === 1 ? 'DÍA' : 'DÍAS';
+      labelEl.textContent = days === 1 ? 'FALTA' : 'FALTAN';
     }
 
     var timer = setInterval(tick, 1000);
