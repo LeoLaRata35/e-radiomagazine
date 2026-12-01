@@ -328,7 +328,7 @@ body::after { display: none !important; }
 .expo-banner__logo {
   flex: 0 0 auto;
   display: block;
-  height: clamp(72px, 13vw, 166px);
+  height: clamp(78px, 15vw, 190px);
   width: auto;
   filter: drop-shadow(0 4px 6px rgba(90, 60, 0, .18));
 }
@@ -341,6 +341,6 @@ body::after { display: none !important; }
     padding: 14px 12px 16px;
   }
   .expo-banner__mascots { height: 132px; }
-  .expo-banner__logo { height: 92px; }
+  .expo-banner__logo { height: 96px; }
   .expo-cd { order: 3; flex-basis: 100%; width: 192px; }
 }
