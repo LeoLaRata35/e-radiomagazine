@@ -325,36 +325,12 @@ body::after { display: none !important; }
 .expo-cd.is-today .expo-cd__label { color: #b21f4b; }
 
 /* Logotipo EXPO ANIME */
-.expo-logo {
+.expo-banner__logo {
   flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  line-height: .84;
-  font-family: "Arial Black", "Segoe UI Black", Impact, sans-serif;
-  font-weight: 900;
-  letter-spacing: .01em;
-  transform: skewX(-3deg);
-}
-.expo-logo__line {
-  position: relative;
   display: block;
-  font-size: clamp(26px, 6vw, 74px);
-  background: linear-gradient(100deg, #178c86 0%, #2b5bbd 42%, #8b3fbe 72%, #cc3f6b 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-.expo-logo__line + .expo-logo__line { margin-top: .06em; }
-.expo-logo__line::before {
-  content: attr(data-text);
-  position: absolute;
-  left: -.07em;
-  top: .09em;
-  z-index: -1;
-  color: #5b1a63;
-  -webkit-text-fill-color: #5b1a63;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, .12);
+  height: clamp(72px, 13vw, 166px);
+  width: auto;
+  filter: drop-shadow(0 4px 6px rgba(90, 60, 0, .18));
 }
 
 @media (max-width: 760px) {
@@ -364,7 +340,7 @@ body::after { display: none !important; }
     row-gap: 12px;
     padding: 14px 12px 16px;
   }
-  .expo-banner__mascots { height: 128px; }
-  .expo-logo__line { font-size: clamp(26px, 9vw, 44px); }
+  .expo-banner__mascots { height: 132px; }
+  .expo-banner__logo { height: 92px; }
   .expo-cd { order: 3; flex-basis: 100%; width: 192px; }
 }
