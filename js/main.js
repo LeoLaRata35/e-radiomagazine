@@ -88,9 +88,26 @@ document.addEventListener('DOMContentLoaded', () => {
     );
   }
 
-  // Ocultar paginaci&oacute;n est&aacute;tica
-  var oldPag = document.querySelector('.pagination');
-  if (oldPag) oldPag.style.display = 'none';
+  // Ocultar paginaci&oacute;n est&aacute;tica, incluidas las copias que el script
+  // externo vuelve a insertar antes del footer al "Actualizar index/page2".
+  document.querySelectorAll('.pagination').forEach(function (pag) {
+    pag.style.display = 'none';
+  });
+
+  // Quitar tarjetas que quedan fuera de la grilla (por ejemplo dentro del
+  // footer) o repetidas, para que una nueva actualizaci&oacute;n no rompa el layout.
+  if (articlesGrid) {
+    var hrefsVistos = {};
+    document.querySelectorAll('.article-card').forEach(function (card) {
+      var enlace = card.querySelector('a[href]');
+      var href = enlace ? enlace.getAttribute('href') : '';
+      if (!articlesGrid.contains(card) || (href && hrefsVistos[href])) {
+        card.remove();
+        return;
+      }
+      if (href) hrefsVistos[href] = true;
+    });
+  }
 
   // Bot&oacute;n Cargar m&aacute;s
   var loadMoreBtn = document.createElement('button');

@@ -344,3 +344,10 @@ body::after { display: none !important; }
   .expo-banner__logo { height: 96px; }
   .expo-cd { order: 3; flex-basis: 100%; width: 192px; }
 }
+
+/* Blindaje contra el generador externo ("Actualizar index/page2"): nunca
+   mostrar paginación ni tarjetas sueltas que queden dentro del footer. */
+footer .pagination,
+footer .article-card {
+  display: none;
+}
