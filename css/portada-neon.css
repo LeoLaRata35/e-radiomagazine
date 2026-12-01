@@ -240,3 +240,131 @@ body::after { display: none !important; }
   .section-header h2, .section-title { font-size: 1.5rem; }
   .articles-grid { grid-template-columns: 1fr; }
 }
+
+/* ===== Banner Expo Anime + cuenta regresiva ===== */
+.expo-banner-wrap {
+  --expo-yellow: #ffeb26;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem .4rem;
+}
+
+.expo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(8px, 2vw, 30px);
+  padding: clamp(10px, 1.5vw, 20px) clamp(14px, 2.2vw, 30px);
+  border-radius: 20px;
+  background: var(--expo-yellow);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .55);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.expo-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+
+.expo-banner__mascots {
+  flex: 0 0 auto;
+  height: clamp(96px, 20vw, 250px);
+  width: auto;
+  filter: drop-shadow(0 3px 5px rgba(110, 80, 0, .16));
+}
+
+/* Círculo con la cuenta regresiva */
+.expo-cd {
+  flex: 0 0 auto;
+  width: clamp(140px, 23vw, 286px);
+  aspect-ratio: 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 32%, #fff 0%, #fff 56%, #fdfae9 80%, #f1eac6 100%);
+  box-shadow: 0 8px 20px rgba(120, 90, 0, .18), inset 0 -8px 16px rgba(150, 120, 10, .07);
+  color: #2a1a06;
+  text-align: center;
+  container-type: size;
+  container-name: expocd;
+}
+.expo-cd__label {
+  font-size: 5.6cqw;
+  font-weight: 800;
+  letter-spacing: .3em;
+  text-indent: .3em;
+  line-height: 1.1;
+  color: #7a3a12;
+}
+.expo-cd__days {
+  font-size: 33cqw;
+  font-weight: 900;
+  line-height: .9;
+  font-variant-numeric: tabular-nums;
+  color: #23140a;
+}
+.expo-cd__unit {
+  font-size: 5.2cqw;
+  font-weight: 800;
+  letter-spacing: .26em;
+  text-indent: .26em;
+  line-height: 1.2;
+  color: #7a3a12;
+}
+.expo-cd__clock {
+  margin-top: 2.4cqw;
+  font-size: 7.4cqw;
+  font-weight: 700;
+  letter-spacing: .03em;
+  font-variant-numeric: tabular-nums;
+  color: #3a2a12;
+  opacity: .85;
+}
+.expo-cd.is-today .expo-cd__label { color: #b21f4b; }
+
+/* Logotipo EXPO ANIME */
+.expo-logo {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  line-height: .84;
+  font-family: "Arial Black", "Segoe UI Black", Impact, sans-serif;
+  font-weight: 900;
+  letter-spacing: .01em;
+  transform: skewX(-3deg);
+}
+.expo-logo__line {
+  position: relative;
+  display: block;
+  font-size: clamp(26px, 6vw, 74px);
+  background: linear-gradient(100deg, #178c86 0%, #2b5bbd 42%, #8b3fbe 72%, #cc3f6b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.expo-logo__line + .expo-logo__line { margin-top: .06em; }
+.expo-logo__line::before {
+  content: attr(data-text);
+  position: absolute;
+  left: -.07em;
+  top: .09em;
+  z-index: -1;
+  color: #5b1a63;
+  -webkit-text-fill-color: #5b1a63;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .12);
+}
+
+@media (max-width: 760px) {
+  .expo-banner {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 12px;
+    padding: 14px 12px 16px;
+  }
+  .expo-banner__mascots { height: 128px; }
+  .expo-logo__line { font-size: clamp(26px, 9vw, 44px); }
+  .expo-cd { order: 3; flex-basis: 100%; width: 192px; }
+}

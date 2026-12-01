@@ -311,6 +311,41 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(function() { goToSlide((current + 1) % dots.length); }, 5000);
   })();
 
+  // ===== CUENTA REGRESIVA EXPO ANIME =====
+  (function initExpoCountdown() {
+    var box = document.getElementById('expoCountdown');
+    if (!box) return;
+    var daysEl = document.getElementById('expoCdDays');
+    var clockEl = document.getElementById('expoCdClock');
+    var labelEl = document.getElementById('expoCdLabel');
+    var target = new Date(box.getAttribute('data-target')).getTime();
+    if (isNaN(target)) return;
+
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+    function tick() {
+      var diff = target - Date.now();
+      if (diff <= 0) {
+        box.classList.add('is-today');
+        labelEl.textContent = '¡ES HOY!';
+        daysEl.textContent = '0';
+        clockEl.textContent = '00:00:00';
+        clearInterval(timer);
+        return;
+      }
+      var days = Math.floor(diff / 86400000);
+      var rest = diff - days * 86400000;
+      daysEl.textContent = String(days);
+      clockEl.textContent =
+        pad(Math.floor(rest / 3600000)) + ':' +
+        pad(Math.floor(rest / 60000) % 60) + ':' +
+        pad(Math.floor(rest / 1000) % 60);
+    }
+
+    var timer = setInterval(tick, 1000);
+    tick();
+  })();
+
   // ===== HERO CAROUSEL (Most Read) =====
   var heroCarousel = document.getElementById('heroCarousel');
   var heroSide = document.getElementById('heroSide');
