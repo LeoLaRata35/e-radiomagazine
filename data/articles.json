@@ -1,6 +1,15 @@
 [
     {
         "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/las-guerreras-mágicas-002-1.png",
+        "date": "2 Dec 2026",
+        "categoryLabel": "Anime",
+        "title": "El anime de Las Guerreras Mágicas lanza avance clímax rumbo a su episodio 10",
+        "description": "El anime de Las Guerreras Mágicas (Magic Knight Rayearth) estrena su avance clímax rumbo al episodio 10 del 9 de diciembre de 2026.",
+        "href": "articulos/las-guerreras-mágicas-002.html"
+    },
+    {
+        "category": "anime",
         "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/marriagetoxin-02-1.png",
         "date": "1 Dec 2026",
         "categoryLabel": "Anime",
