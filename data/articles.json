@@ -19,6 +19,15 @@
     },
     {
         "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/yurayura-q-01-1.png",
+        "date": "2 Dec 2026",
+        "categoryLabel": "Anime",
+        "title": "El anime Yurayura Q llega en abril de 2027 con primer avance y voces principales",
+        "description": "El anime Yurayura Q se estrenará en abril de 2027 con Riko Akechi y Katsumi Fukuhara, y ya mostró su primer avance e imagen oficial.",
+        "href": "articulos/yurayura-q-01.html"
+    },
+    {
+        "category": "anime",
         "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/marriagetoxin-02-1.png",
         "date": "1 Dec 2026",
         "categoryLabel": "Anime",
