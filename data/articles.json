@@ -1,6 +1,15 @@
 [
     {
         "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/game-sekai-tensei-dankatsu-01-1.png",
+        "date": "2 Dec 2026",
+        "categoryLabel": "Anime",
+        "title": "El anime Dankatsu revela tres nuevas voces, arte visual y su avance principal",
+        "description": "El anime Dankatsu suma a Hinaki Yano, Minako Kotobuki y Hochu Otsuka y estrena su avance principal rumbo al 9 de enero de 2027.",
+        "href": "articulos/game-sekai-tensei-dankatsu-01.html"
+    },
+    {
+        "category": "anime",
         "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/las-guerreras-mágicas-002-1.png",
         "date": "2 Dec 2026",
         "categoryLabel": "Anime",
