@@ -1,6 +1,15 @@
 [
     {
         "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/girl-crush-1.png",
+        "date": "3 Dec 2026",
+        "categoryLabel": "Anime",
+        "title": "El anime Girl Crush revela su primer arte visual y equipo principal de PINE JAM",
+        "description": "El anime Girl Crush, basado en el manga de Midori Tayama y animado por PINE JAM, revela su primer arte visual y equipo principal.",
+        "href": "articulos/girl-crush.html"
+    },
+    {
+        "category": "anime",
         "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/game-sekai-tensei-dankatsu-01-1.png",
         "date": "2 Dec 2026",
         "categoryLabel": "Anime",
