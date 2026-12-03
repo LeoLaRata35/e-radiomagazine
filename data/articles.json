@@ -10,6 +10,15 @@
     },
     {
         "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/charisma-002-1.png",
+        "date": "3 Dec 2026",
+        "categoryLabel": "Anime",
+        "title": "El anime Charisma estrena un nuevo avance de personaje rumbo a enero de 2027",
+        "description": "El anime Charisma estrena el avance de personaje de Kei Sarukawa, interpretado por Kenta Hosoda, antes de su estreno el 7 de enero de 2027.",
+        "href": "articulos/charisma-002.html"
+    },
+    {
+        "category": "anime",
         "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/esper-mami-01-1.png",
         "date": "3 Dec 2026",
         "categoryLabel": "Anime",
