@@ -37,6 +37,15 @@
     },
     {
         "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/space-battleship-yamato-02-1.png",
+        "date": "3 Dec 2026",
+        "categoryLabel": "Anime",
+        "title": "Space Battleship Yamato confirma la producción de su nueva película",
+        "description": "La nueva película de Acorazado Espacial Yamato confirma su producción con Satelight y estrena un adelanto con materiales de diseño.",
+        "href": "articulos/space-battleship-yamato-02.html"
+    },
+    {
+        "category": "anime",
         "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/game-sekai-tensei-dankatsu-01-1.png",
         "date": "2 Dec 2026",
         "categoryLabel": "Anime",
