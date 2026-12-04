@@ -339,6 +339,23 @@ document.addEventListener('DOMContentLoaded', () => {
     var target = new Date(box.getAttribute('data-target')).getTime();
     if (isNaN(target)) return;
 
+    // Al llegar a 0 el contador se pasa a la cobertura en vivo
+    var liveUrl = box.getAttribute('data-live');
+    var LIVE_DELAY = 4000;
+    var liveTimer = null;
+
+    function armLiveRedirect() {
+      if (!liveUrl || liveTimer) return;
+      // Solo una vez por visita: si ya te llevamos, no volvemos a saltar
+      try {
+        if (sessionStorage.getItem('expoLiveRedirect') === '1') return;
+      } catch (e) {}
+      liveTimer = setTimeout(function() {
+        try { sessionStorage.setItem('expoLiveRedirect', '1'); } catch (e) {}
+        window.location.href = liveUrl;
+      }, LIVE_DELAY);
+    }
+
     // Paraguay vive en UTC-3 todo el año (sin cambio de horario desde 2024)
     var PY_OFFSET = 3 * 3600000;
 
@@ -366,6 +383,7 @@ document.addEventListener('DOMContentLoaded', () => {
         daysEl.textContent = '0';
         clockEl.textContent = '00:00:00';
         clearInterval(timer);
+        armLiveRedirect();
         return;
       }
 
