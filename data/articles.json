@@ -1,6 +1,15 @@
 [
     {
         "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/the-iceblade-sorcerer-03-1.png",
+        "date": "4 Dec 2026",
+        "categoryLabel": "Anime",
+        "title": "Jun Fukuyama debuta como Freesia Rosencreutz en el episodio 9",
+        "description": "Jun Fukuyama debuta como Freesia Rosencreutz en el episodio 9 de la segunda temporada del anime basado en la obra de Nana Mikoshiba.",
+        "href": "articulos/the-iceblade-sorcerer-03.html"
+    },
+    {
+        "category": "anime",
         "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/toshin-tenseiki-01-1.png",
         "date": "4 Dec 2026",
         "categoryLabel": "Anime",
