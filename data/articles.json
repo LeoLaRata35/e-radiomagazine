@@ -37,6 +37,15 @@
     },
     {
         "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/jump-shorts-01-1.png",
+        "date": "3 Dec 2026",
+        "categoryLabel": "Anime",
+        "title": "La película Jump+ SHORTS reunirá tres historias cortas en 2027",
+        "description": "La película Jump+ SHORTS reunirá en 2027 tres historias cortas de Shonen Jump+ animadas por Production I.G, CONTRAIL y WIT STUDIO.",
+        "href": "articulos/jump-shorts-01.html"
+    },
+    {
+        "category": "anime",
         "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/murcielago-03-1.png",
         "date": "3 Dec 2026",
         "categoryLabel": "Anime",
