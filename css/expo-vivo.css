@@ -148,7 +148,7 @@
 }
 .expo-live__heading {
   margin: 0;
-  font-size: clamp(19px, 2.6vw, 40px);
+  font-size: clamp(18px, 2.3vw, 34px);
   font-weight: 900;
   line-height: 1.08;
   text-transform: uppercase;
