@@ -15,7 +15,11 @@
   <link rel="shortcut icon" href="assets/favicon.ico">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/portada-neon.css?v=20261206">
+  <link rel="stylesheet" href="css/portada-neon.css?v=20261207">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/expo-vivo.css?v=5">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-X9HCBF8HCM"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-X9HCBF8HCM');</script>
 </head>
@@ -97,18 +101,51 @@
     </div>
   </section>
 
-  <section class="expo-banner-wrap">
-    <a class="expo-banner" href="eventos/expo-en-vivo.html" aria-label="Expo Anime: cronograma de hoy y cobertura en vivo">
-      <img class="expo-banner__mascots" src="assets/expo-anime-mascotas.png" alt="Mascotas de la Expo Anime" width="360" height="321">
-      <div class="expo-now" id="expoAgenda">
-        <span class="expo-now__day" id="expoAgendaDay">DÍA 1 · Sábado 5 de diciembre</span>
-        <span class="expo-now__kicker">Ahora en el escenario</span>
-        <span class="expo-now__time" id="expoAgendaTime">10:00 – 11:00</span>
-        <span class="expo-now__name" id="expoAgendaName">Apertura</span>
-        <span class="expo-now__next" id="expoAgendaNext">Próximo: <strong>11:00</strong> · Proyección de película</span>
+  <section class="expo-live-wrap" aria-label="Expo Anime: cronología y cobertura en vivo">
+    <div class="expo-live">
+
+      <div class="expo-live__info">
+        <div class="expo-live__brand">
+          <img class="expo-live__logo" src="assets/expo-anime-logo.png" alt="Expo Anime" width="351" height="232">
+          <img class="expo-live__mascots" src="assets/expo/mascotas-en-vivo.png" alt="Mascotas de Expo Anime grabando con el celular" width="1000" height="558">
+        </div>
+        <div class="expo-live__now-box">
+          <p class="expo-live__day" id="expoDay">DÍA 1</p>
+          <p class="expo-live__date" id="expoDate">Sábado 5 de diciembre</p>
+          <h2 class="expo-live__heading">Realizando<br>ahora</h2>
+          <div class="expo-live__now" id="expoNow">
+            <span class="expo-live__now-time" id="expoNowTime">10:00 – 11:00</span>
+            <span class="expo-live__now-name" id="expoNowName">Apertura</span>
+            <span class="expo-live__now-note" id="expoNowNote" hidden></span>
+          </div>
+          <p class="expo-live__next" id="expoNext">Próximo: 11:00 · Proyección de película</p>
+        </div>
       </div>
-      <img class="expo-banner__logo" src="assets/expo-anime-logo.png" alt="Expo Anime" width="351" height="232">
-    </a>
+
+      <div class="expo-live__stream">
+        <h2 class="expo-live__stream-title">
+          <span class="expo-live__stream-label">Cobertura en vivo</span>
+          <span class="expo-live__badge" id="streamBadge">
+            <span class="expo-live__badge-dot" aria-hidden="true"></span>
+            <span id="streamBadgeText">Mañana</span>
+          </span>
+        </h2>
+        <div class="expo-live__video">
+          <iframe
+            id="ytFrame"
+            src="https://www.youtube.com/embed/t-KtoEUz-Yw?rel=0"
+            title="Cobertura en vivo de E-Radio Magazine desde la Expo Anime 2026"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+          <div class="expo-live__cover" id="streamCover" hidden>
+            <p class="expo-live__cover-kicker">Cobertura en vivo</p>
+            <p class="expo-live__cover-time">Domingo 6 · 16:00</p>
+            <p class="expo-live__cover-note">La señal aparece acá en cuanto empiece la transmisión</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
   </section>
 
   <section class="hero" id="most-read-section">
@@ -394,6 +431,7 @@
       </div>
     </div>
   </footer>
-  <script src="js/main.js?v=20261205"></script>
+  <script src="js/main.js?v=20261206"></script>
+  <script src="js/expo-vivo.js?v=1"></script>
 </body>
 </html>
