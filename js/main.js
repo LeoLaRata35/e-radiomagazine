@@ -344,6 +344,15 @@ document.addEventListener('DOMContentLoaded', () => {
     var LIVE_DELAY = 4000;
     var liveTimer = null;
 
+    // Mientras el evento está en curso, el banner lleva a la cobertura en vivo
+    function pointBannerToLive() {
+      if (!liveUrl) return;
+      var link = box.closest ? box.closest('a') : null;
+      if (!link) return;
+      link.setAttribute('href', liveUrl);
+      link.setAttribute('aria-label', 'Cobertura en vivo de la Expo Anime');
+    }
+
     function armLiveRedirect() {
       if (!liveUrl || liveTimer) return;
       // Solo una vez por visita: si ya te llevamos, no volvemos a saltar
@@ -383,6 +392,7 @@ document.addEventListener('DOMContentLoaded', () => {
         daysEl.textContent = '0';
         clockEl.textContent = '00:00:00';
         clearInterval(timer);
+        pointBannerToLive();
         armLiveRedirect();
         return;
       }
@@ -396,6 +406,7 @@ document.addEventListener('DOMContentLoaded', () => {
         box.classList.add('is-today');
         labelEl.textContent = '¡ES HOY!';
         unitEl.textContent = 'EMPIEZA';
+        pointBannerToLive();
         return;
       }
       unitEl.textContent = days === 1 ? 'DÍA' : 'DÍAS';

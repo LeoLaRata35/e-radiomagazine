@@ -323,6 +323,20 @@ body::after { display: none !important; }
   opacity: .85;
 }
 .expo-cd.is-today .expo-cd__label { color: #b21f4b; }
+/* Enlace visible a la cobertura en vivo cuando el evento ya empezó */
+.expo-cd__live {
+  display: none;
+  margin-top: 1.4cqw;
+  font-size: 4.6cqw;
+  font-weight: 800;
+  letter-spacing: .04em;
+  line-height: 1.15;
+  color: #b21f4b;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.expo-cd.is-today .expo-cd__live { display: block; }
+.expo-cd.is-today .expo-cd__days { font-size: 24cqw; }
 
 /* Logotipo EXPO ANIME */
 .expo-banner__logo {
