@@ -274,69 +274,60 @@ body::after { display: none !important; }
   filter: drop-shadow(0 3px 5px rgba(110, 80, 0, .16));
 }
 
-/* Círculo con la cuenta regresiva */
-.expo-cd {
-  flex: 0 0 auto;
-  width: clamp(140px, 23vw, 286px);
-  aspect-ratio: 1;
+/* Panel con la cronología del día (reemplaza al cronómetro) */
+.expo-now {
+  flex: 0 1 auto;
+  width: clamp(224px, 31vw, 392px);
   display: grid;
   justify-items: center;
   align-content: center;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 32%, #fff 0%, #fff 56%, #fdfae9 80%, #f1eac6 100%);
+  gap: clamp(2px, .5vw, 8px);
+  padding: clamp(12px, 1.5vw, 20px) clamp(14px, 1.7vw, 22px);
+  border-radius: clamp(14px, 1.7vw, 22px);
+  background: radial-gradient(circle at 50% 0%, #fff 0%, #fff 58%, #fdfae9 82%, #f1eac6 100%);
   box-shadow: 0 8px 20px rgba(120, 90, 0, .18), inset 0 -8px 16px rgba(150, 120, 10, .07);
   color: #2a1a06;
   text-align: center;
-  container-type: size;
-  container-name: expocd;
+  container-type: inline-size;
+  container-name: exponow;
 }
-.expo-cd__label {
-  font-size: 5.6cqw;
+.expo-now__day {
+  font-size: 4.4cqw;
   font-weight: 800;
-  letter-spacing: .3em;
-  text-indent: .3em;
-  line-height: 1.1;
-  color: #7a3a12;
-}
-.expo-cd__days {
-  font-size: 33cqw;
-  font-weight: 900;
-  line-height: .9;
-  font-variant-numeric: tabular-nums;
-  color: #23140a;
-}
-.expo-cd__unit {
-  font-size: 5.2cqw;
-  font-weight: 800;
-  letter-spacing: .26em;
-  text-indent: .26em;
+  letter-spacing: .1em;
+  text-transform: uppercase;
   line-height: 1.2;
   color: #7a3a12;
 }
-.expo-cd__clock {
-  margin-top: 2.4cqw;
-  font-size: 7.4cqw;
-  font-weight: 700;
-  letter-spacing: .03em;
-  font-variant-numeric: tabular-nums;
-  color: #3a2a12;
-  opacity: .85;
-}
-.expo-cd.is-today .expo-cd__label { color: #b21f4b; }
-/* Enlace visible a la cobertura en vivo cuando el evento ya empezó */
-.expo-cd__live {
-  display: none;
-  margin-top: 1.4cqw;
-  font-size: 4.6cqw;
+.expo-now__kicker {
+  font-size: 4.2cqw;
   font-weight: 800;
-  letter-spacing: .04em;
-  line-height: 1.15;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  line-height: 1.2;
   color: #b21f4b;
-  text-decoration: underline;
-  text-underline-offset: 2px;
 }
-.expo-cd.is-today .expo-cd__live { display: block; }
-.expo-cd.is-today .expo-cd__days { font-size: 24cqw; }
+.expo-now__time {
+  font-size: 9.5cqw;
+  font-weight: 900;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: #23140a;
+}
+.expo-now__name {
+  font-size: 6.2cqw;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #23140a;
+}
+.expo-now__next {
+  margin-top: .6cqw;
+  font-size: 4.1cqw;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #6b4a1e;
+}
+.expo-now__next strong { font-weight: 800; color: #3a2a12; }
 
 /* Logotipo EXPO ANIME */
 .expo-banner__logo {
@@ -356,7 +347,7 @@ body::after { display: none !important; }
   }
   .expo-banner__mascots { height: 132px; }
   .expo-banner__logo { height: 96px; }
-  .expo-cd { order: 3; flex-basis: 100%; width: 192px; }
+  .expo-now { order: 3; flex-basis: 100%; width: 100%; max-width: 420px; margin: 0 auto; }
 }
 
 /* Blindaje contra el generador externo ("Actualizar index/page2"): nunca

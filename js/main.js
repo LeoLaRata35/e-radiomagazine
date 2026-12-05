@@ -328,93 +328,108 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(function() { goToSlide((current + 1) % dots.length); }, 5000);
   })();
 
-  // ===== CUENTA REGRESIVA EXPO ANIME =====
-  (function initExpoCountdown() {
-    var box = document.getElementById('expoCountdown');
+  // ===== CRONOLOGÍA EXPO ANIME (panel dentro del banner) =====
+  (function initExpoAgenda() {
+    var box = document.getElementById('expoAgenda');
     if (!box) return;
-    var daysEl = document.getElementById('expoCdDays');
-    var clockEl = document.getElementById('expoCdClock');
-    var labelEl = document.getElementById('expoCdLabel');
-    var unitEl = document.getElementById('expoCdUnit');
-    var target = new Date(box.getAttribute('data-target')).getTime();
-    if (isNaN(target)) return;
+    var dayEl = document.getElementById('expoAgendaDay');
+    var timeEl = document.getElementById('expoAgendaTime');
+    var nameEl = document.getElementById('expoAgendaName');
+    var nextEl = document.getElementById('expoAgendaNext');
 
-    // Al llegar a 0 el contador se pasa a la cobertura en vivo
-    var liveUrl = box.getAttribute('data-live');
-    var LIVE_DELAY = 4000;
-    var liveTimer = null;
+    // Horarios de Paraguay (UTC-3, sin cambio de horario).
+    var SCHEDULE = {
+      1: [
+        ['10:00', 'Apertura'],
+        ['11:00', 'Proyección de película · Ponyo'],
+        ['13:00', 'Taller de dibujo con Gamma Studio'],
+        ['14:00', 'Karaoke'],
+        ['14:30', 'Coreografía libre'],
+        ['15:00', 'Actividades varias en el escenario'],
+        ['16:00', 'Competencia de doblaje en vivo', 'Inscripciones abiertas en el día y por DM'],
+        ['17:30', 'Artista en escenario · Airi Ivy'],
+        ['18:00', 'Concierto · Los Tragaluces'],
+        ['18:30', 'Artista en escenario · Javier Cristaldo'],
+        ['19:00', 'Concierto · Vereth & Deathox'],
+        ['19:30', 'Desfile de cosplay'],
+        ['20:00', 'Concierto · Rock N\' Bolas']
+      ],
+      2: [
+        ['10:00', 'Apertura'],
+        ['11:00', 'Exhibición de karate'],
+        ['12:00', 'Proyección de película'],
+        ['13:00', 'Taller de dibujo con Gamma Studio'],
+        ['14:00', 'Karaoke'],
+        ['14:30', 'Inicio montaje de cosplay'],
+        ['15:00', 'Taiko Gloria'],
+        ['15:30', 'Desfile cosplay'],
+        ['16:00', 'Cosplay Chibi'],
+        ['16:30', 'Torneo Cosplay Paraguay'],
+        ['18:30', 'Concierto · Calil – Philotes'],
+        ['19:15', 'Concierto · Never On Time'],
+        ['19:45', 'Premiaciones'],
+        ['20:00', 'Desfile final & anuncios']
+      ]
+    };
+    var DAY_NAME = { 1: 'Sábado 5 de diciembre', 2: 'Domingo 6 de diciembre' };
+    var LAST_MINUTES = 60; // duración estimada de la última actividad
 
-    // Mientras el evento está en curso, el banner lleva a la cobertura en vivo
-    function pointBannerToLive() {
-      if (!liveUrl) return;
-      var link = box.closest ? box.closest('a') : null;
-      if (!link) return;
-      link.setAttribute('href', liveUrl);
-      link.setAttribute('aria-label', 'Cobertura en vivo de la Expo Anime');
+    function toMin(hhmm) {
+      var p = hhmm.split(':');
+      return parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
+    }
+    function fmt(mins) {
+      mins = ((mins % 1440) + 1440) % 1440;
+      var h = Math.floor(mins / 60), m = mins % 60;
+      return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
     }
 
-    function armLiveRedirect() {
-      if (!liveUrl || liveTimer) return;
-      // Solo una vez por visita: si ya te llevamos, no volvemos a saltar
-      try {
-        if (sessionStorage.getItem('expoLiveRedirect') === '1') return;
-      } catch (e) {}
-      liveTimer = setTimeout(function() {
-        try { sessionStorage.setItem('expoLiveRedirect', '1'); } catch (e) {}
-        window.location.href = liveUrl;
-      }, LIVE_DELAY);
+    // Día y minutos actuales en hora de Paraguay, leídos con getUTC*.
+    function current() {
+      var now = new Date(Date.now() - 3 * 3600000);
+      var mins = now.getUTCHours() * 60 + now.getUTCMinutes();
+      var month = now.getUTCMonth() + 1, date = now.getUTCDate();
+      var day;
+      if (month === 12 && date === 5) day = 1;
+      else if (month === 12 && date === 6) day = 2;
+      else if (month === 12 && date < 5) day = 1;
+      else day = 2;
+      return { day: day, mins: mins };
     }
 
-    // Paraguay vive en UTC-3 todo el año (sin cambio de horario desde 2024)
-    var PY_OFFSET = 3 * 3600000;
+    function render() {
+      var ctx = current();
+      var items = SCHEDULE[ctx.day];
+      var cur = null, next = null, i;
 
-    // Día calendario (en hora de Paraguay) como número comparable
-    function pyDay(ms) {
-      var d = new Date(ms - PY_OFFSET);
-      return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-    }
-
-    var eventDay = pyDay(target);
-
-    function pad(n) { return (n < 10 ? '0' : '') + n; }
-
-    function tick() {
-      var diff = target - Date.now();
-      var rest = ((diff % 86400000) + 86400000) % 86400000;
-      var clock =
-        pad(Math.floor(rest / 3600000)) + ':' +
-        pad(Math.floor(rest / 60000) % 60) + ':' +
-        pad(Math.floor(rest / 1000) % 60);
-
-      if (diff <= 0) {
-        box.classList.add('is-today');
-        labelEl.textContent = '¡ES HOY!';
-        daysEl.textContent = '0';
-        clockEl.textContent = '00:00:00';
-        clearInterval(timer);
-        pointBannerToLive();
-        armLiveRedirect();
-        return;
+      for (i = 0; i < items.length; i++) {
+        if (ctx.mins >= toMin(items[i][0])) cur = items[i];
+        else { next = items[i]; break; }
       }
 
-      // Días de calendario que faltan para el día del evento (5/12)
-      var days = Math.round((eventDay - pyDay(Date.now())) / 86400000);
-      daysEl.textContent = String(days);
-      clockEl.textContent = clock;
+      // Pasada la última actividad del día, la jornada termina.
+      if (cur && !next && ctx.mins >= toMin(cur[0]) + LAST_MINUTES) cur = null;
 
-      if (days <= 0) {
-        box.classList.add('is-today');
-        labelEl.textContent = '¡ES HOY!';
-        unitEl.textContent = 'EMPIEZA';
-        pointBannerToLive();
-        return;
+      dayEl.textContent = 'DÍA ' + ctx.day + ' · ' + DAY_NAME[ctx.day];
+
+      if (cur) {
+        var end = next ? toMin(next[0]) : toMin(cur[0]) + LAST_MINUTES;
+        timeEl.textContent = fmt(toMin(cur[0])) + ' – ' + fmt(end);
+        nameEl.textContent = cur[1];
+        nextEl.innerHTML = next
+          ? 'Próximo: <strong>' + next[0] + '</strong> · ' + next[1]
+          : 'Última actividad del día';
+      } else {
+        timeEl.textContent = next ? next[0] : '—';
+        nameEl.textContent = next ? 'Aún no comienza' : 'Jornada finalizada';
+        nextEl.innerHTML = next
+          ? 'Primera actividad: <strong>' + next[0] + '</strong> · ' + next[1]
+          : 'Nos vemos en la próxima Expo Anime';
       }
-      unitEl.textContent = days === 1 ? 'DÍA' : 'DÍAS';
-      labelEl.textContent = days === 1 ? 'FALTA' : 'FALTAN';
     }
 
-    var timer = setInterval(tick, 1000);
-    tick();
+    render();
+    setInterval(render, 30000);
   })();
 
   // ===== HERO CAROUSEL (Most Read) =====
