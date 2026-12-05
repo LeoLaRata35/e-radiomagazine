@@ -1,6 +1,15 @@
 [
     {
         "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/senren-banka-1.png",
+        "date": "4 Dec 2026",
+        "categoryLabel": "Anime",
+        "title": "La novela visual Senren Banka tendrá su adaptación al anime en abril de 2027",
+        "description": "La novela visual Senren Banka de Yuzusoft tendrá anime en abril de 2027 bajo la animación de Zero-G y ZG-R. Conoce el equipo confirmado.",
+        "href": "articulos/senren-banka.html"
+    },
+    {
+        "category": "anime",
         "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/the-iceblade-sorcerer-03-1.png",
         "date": "4 Dec 2026",
         "categoryLabel": "Anime",
