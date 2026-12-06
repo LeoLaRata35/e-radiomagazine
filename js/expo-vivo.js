@@ -118,6 +118,7 @@
           elName.hidden = true;
         }
         elNext.innerHTML = '<img class="expo-live__despedida" src="/assets/Despedida.webp?v=20261206" alt="Despedida" width="500" height="281"><p class="expo-live__despedida-text">EVENTO FINALIZADO</p><p class="expo-live__despedida-text2">GRACIAS POR ASISTIR</p>';
+      }
     }
 
     render();
