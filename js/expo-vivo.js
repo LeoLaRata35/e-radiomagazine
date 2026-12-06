@@ -112,7 +112,7 @@
         elNote.hidden = true;
         elNext.innerHTML = next
           ? 'Primera actividad: <strong>' + next[0] + '</strong> · ' + next[1]
-          : 'Nos vemos en la próxima Expo Anime';
+          : 'Mañana será el segundo día';
       }
     }
 
