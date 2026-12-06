@@ -409,3 +409,15 @@
   text-align: center;
   text-shadow: 0 0 20px rgba(0, 217, 255, .6);
 }
+
+/* Mensaje de cierre del evento */
+.expo-live__despedida-final {
+  margin: .9rem 0 0;
+  font-size: clamp(12px, 1.3vw, 16px);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 14px rgba(0, 217, 255, .45);
+}

@@ -42,6 +42,11 @@
     var elName = document.getElementById('expoNowName');
     var elNote = document.getElementById('expoNowNote');
     var elNext = document.getElementById('expoNext');
+    var elHeading = document.querySelector('.expo-live__heading');
+    var elNow = document.getElementById('expoNow');
+    var elMascots = document.querySelector('.expo-live__mascots');
+    var MASCOTS_SRC = elMascots ? elMascots.getAttribute('src') : '';
+    var DESPEDIDA_SRC = 'assets/Despedida.webp?v=20261206';
 
     function toMin(hhmm) {
       var p = hhmm.split(':');
@@ -58,33 +63,65 @@
       return new Date(Date.now() - 3 * 3600000);
     }
 
-    // Vista previa: ?dia=1&hora=15:10
+    // Vista previa: ?dia=1&hora=15:10  ·  forzar final: ?fin=1
     var params = new URLSearchParams(window.location.search);
     var demoDay = parseInt(params.get('dia'), 10);
     var demoTime = params.get('hora');
     var demoMin = demoTime && /^\d{1,2}:\d{2}$/.test(demoTime) ? toMin(demoTime) : null;
+    var forcedFinish = params.get('fin') === '1';
 
     function current() {
       var day, mins;
       if (demoDay === 1 || demoDay === 2) {
         day = demoDay;
         mins = demoMin !== null ? demoMin : 10 * 60;
+        // Al terminar el día 1 pasada la última actividad, se marca la jornada cerrada.
+        if (day === 1 && mins >= 21 * 60) mins = 24 * 60;
       } else {
         var now = pyNow();
         mins = now.getUTCHours() * 60 + now.getUTCMinutes();
         var month = now.getUTCMonth() + 1, date = now.getUTCDate();
-        // Sábado 5 = día 1, Domingo 6 = día 2
+        // Sábado 5 = día 1, Domingo 6 = día 2 (y días posteriores día 2).
         if (month === 12 && date === 5) day = 1;
-        else if (month === 12 && date === 6) day = 2;
         else if (month === 12 && date < 5) day = 1;
         else day = 2;
-        // Si ya pasó las 21:00 del día 1 (sábado 5), mostramos la despedida del día 1
-        if (day === 1 && mins >= 21 * 60) {
-          day = 1;
-          mins = 24 * 60; // Fin del día 1
-        }
+        // Pasada la última actividad del día 1, la jornada se da por cerrada.
+        if (day === 1 && mins >= 21 * 60) mins = 24 * 60;
       }
       return { day: day, mins: mins };
+    }
+
+    // El evento completo termina al cerrar el día 2.
+    function eventFinished(ctx) {
+      if (forcedFinish) return true;
+      var items = SCHEDULE[2];
+      var lastStart = toMin(items[items.length - 1][0]);
+      return ctx.day === 2 && ctx.mins >= lastStart + LAST_MINUTES;
+    }
+
+    function showSchedule() {
+      if (elMascots && MASCOTS_SRC) elMascots.src = MASCOTS_SRC;
+      if (elDay) elDay.hidden = false;
+      if (elDate) elDate.hidden = false;
+      if (elHeading) elHeading.hidden = false;
+      if (elNow) elNow.hidden = false;
+      if (elNext) elNext.hidden = false;
+    }
+
+    function showDespedida() {
+      if (elMascots) elMascots.src = DESPEDIDA_SRC;
+      if (elDay) elDay.hidden = true;
+      if (elDate) elDate.hidden = true;
+      if (elHeading) elHeading.hidden = true;
+      if (elNow) elNow.hidden = true;
+      if (elNote) elNote.hidden = true;
+      if (elNext) {
+        elNext.hidden = false;
+        elNext.innerHTML =
+          '<p class="expo-live__despedida-text">EVENTO FINALIZADO</p>' +
+          '<p class="expo-live__despedida-text2">GRACIAS POR ASISTIR</p>' +
+          '<p class="expo-live__despedida-final">Nos vemos en la próxima Expo Anime</p>';
+      }
     }
 
     function render() {
@@ -99,6 +136,14 @@
 
       // Pasada la última actividad del día, la jornada termina.
       if (cur && !next && ctx.mins >= toMin(cur[0]) + LAST_MINUTES) cur = null;
+
+      // La despedida solo se muestra cuando terminó el evento completo.
+      if (eventFinished(ctx)) {
+        showDespedida();
+        return;
+      }
+
+      showSchedule();
 
       elDay.textContent = 'DÍA ' + ctx.day;
       elDate.textContent = DAY_NAME[ctx.day];
@@ -116,26 +161,19 @@
         elTime.textContent = next ? 'Comienza ' + next[0] : 'Jornada finalizada';
         elName.textContent = next ? 'Aún no comienza' : 'Jornada finalizada';
         elNote.hidden = true;
-        // Cuando termina la jornada, mostramos la despedida.
-        if (!cur) {
-          elDay.hidden = true;
-          elDate.hidden = true;
-          elTime.hidden = true;
-          elName.hidden = true;
+        if (next) {
+          elNext.innerHTML = 'Primera actividad: <strong>' + next[0] + '</strong> · ' + next[1];
+        } else {
+          // Fin del día 1: se anuncia el día 2 sin despedir el evento.
+          elNext.innerHTML = ctx.day === 1
+            ? 'Mañana será el segundo día'
+            : 'Jornada finalizada';
         }
-        elNext.innerHTML = '<img class="expo-live__despedida" src="/assets/Despedida.webp?v=20261206" alt="Despedida" width="500" height="281"><p class="expo-live__despedida-text">EVENTO FINALIZADO</p><p class="expo-live__despedida-text2">GRACIAS POR ASISTIR</p>';
       }
     }
 
-    function addFinalMessage() {
-      var el = document.getElementById('expoNext');
-      if (el && el.innerHTML && !el.innerHTML.includes('Nos vemos')) {
-        el.innerHTML += '<small>Nos vemos en la próxima Expo Anime</small>';
-      }
-    }
     render();
     setInterval(render, 15000);
-    setTimeout(addFinalMessage, 30000);
 
     /* ---------- Transmisión en vivo de YouTube ---------- */
     // Canal que transmite la cobertura (mismo de la última Expo Anime).
@@ -149,12 +187,10 @@
     var cover = document.getElementById('streamCover');
     var badge = document.getElementById('streamBadge');
     var badgeText = document.getElementById('streamBadgeText');
-    var PREVIEW_SRC = frame.getAttribute('src');
     // El embed "live_stream" muestra sola la transmisión activa del canal.
     var LIVE_SRC = 'https://www.youtube.com/embed/live_stream?channel=' + STREAM_CHANNEL + '&rel=0&enablejsapi=1';
 
-    var forcedNow = params.get('ahora') === '1'; // vista previa: ?ahora=1
-    var streamLive = forcedNow;
+    var streamLive = params.get('ahora') === '1'; // vista previa: ?ahora=1
     var player = null;
 
     function paintStream() {
