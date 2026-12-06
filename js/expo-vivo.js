@@ -110,10 +110,18 @@
         elTime.textContent = next ? 'Comienza ' + next[0] : 'Jornada finalizada';
         elName.textContent = next ? 'Aún no comienza' : 'Jornada finalizada';
         elNote.hidden = true;
-        elNext.innerHTML = next
-          ? 'Primera actividad: <strong>' + next[0] + '</strong> · ' + next[1]
-          : 'Mañana será el segundo día';
-      }
+        // Cuando termina la jornada, mostramos la despedida.
+        if (!cur) {
+          elDay.hidden = true;
+          elDate.hidden = true;
+          elTime.hidden = true;
+          elName.hidden = true;
+        }
+        elNext.innerHTML = '''
+          <img class="expo-live__despedida" src="/assets/Despedida.png" alt="Despedida" width="500" height="281">
+          <p class="expo-live__despedida-text">EVENTO FINALIZADO</p>
+          <p class="expo-live__despedida-text2">GRACIAS POR ASISTIR</p>
+        ''';
     }
 
     render();
