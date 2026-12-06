@@ -73,10 +73,16 @@
         var now = pyNow();
         mins = now.getUTCHours() * 60 + now.getUTCMinutes();
         var month = now.getUTCMonth() + 1, date = now.getUTCDate();
+        // Sábado 5 = día 1, Domingo 6 = día 2
         if (month === 12 && date === 5) day = 1;
         else if (month === 12 && date === 6) day = 2;
         else if (month === 12 && date < 5) day = 1;
         else day = 2;
+        // Si ya pasó las 21:00 del día 1 (sábado 5), mostramos la despedida del día 1
+        if (day === 1 && mins >= 21 * 60) {
+          day = 1;
+          mins = 24 * 60; // Fin del día 1
+        }
       }
       return { day: day, mins: mins };
     }
