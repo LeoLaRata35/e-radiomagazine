@@ -46,7 +46,7 @@
     var elNow = document.getElementById('expoNow');
     var elMascots = document.querySelector('.expo-live__mascots');
     var MASCOTS_SRC = elMascots ? elMascots.getAttribute('src') : '';
-    var DESPEDIDA_SRC = 'assets/Despedida.webp?v=20261206';
+    var DESPEDIDA_SRC = 'assets/Despedida.webp?v=20261207';
 
     function toMin(hhmm) {
       var p = hhmm.split(':');
