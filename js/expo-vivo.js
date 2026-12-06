@@ -121,8 +121,15 @@
       }
     }
 
+    function addFinalMessage() {
+      var el = document.getElementById('expoNext');
+      if (el && el.innerHTML && !el.innerHTML.includes('Nos vemos')) {
+        el.innerHTML += '<small>Nos vemos en la próxima Expo Anime</small>';
+      }
+    }
     render();
     setInterval(render, 15000);
+    setTimeout(addFinalMessage, 30000);
 
     /* ---------- Transmisión en vivo de YouTube ---------- */
     // Canal que transmite la cobertura (mismo de la última Expo Anime).
