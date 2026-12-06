@@ -1339,3 +1339,49 @@ body::after {
   padding: 20px 20px 0;
 }
 
+
+
+/* ===== Fallback para banner: asegurar visualización correcta ===== */
+/* Estas reglas se aplican después de todas las demás para garantizar */
+.banner-carousel,
+.banner-viewport,
+.banner-track,
+.banner-slide,
+.banner-slide img {
+  position: relative;
+  visibility: visible;
+  opacity: 1;
+}
+
+.banner-carousel {
+  background: #1a1a2e;
+  padding: 20px 0;
+}
+
+.banner-track {
+  display: flex !important;
+  width: 100%;
+  transition: transform 0.5s ease;
+}
+
+.banner-slide {
+  flex: 0 0 100% !important;
+  display: block !important;
+  width: 100%;
+}
+
+.banner-slide img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 1200px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+.banner-dots {
+  display: flex !important;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
