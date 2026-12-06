@@ -1,6 +1,33 @@
 [
     {
         "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/akazukin-tabi-no-tochu-de-shitai-to-deau.001-1.png",
+        "date": "5 Dec 2026",
+        "categoryLabel": "Anime",
+        "title": "Caperucita Roja encuentra un cadáver en su viaje se estrena el 11 de enero de 2027",
+        "description": "Caperucita Roja encuentra un cadáver en su viaje se estrena el 11 de enero de 2027 con segundo adelanto, diez nuevas voces y música de Saku y harmoe.",
+        "href": "articulos/akazukin-tabi-no-tochu-de-shitai-to-deau.001.html"
+    },
+    {
+        "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/kaketa-tsuki-no-mercedes-001-1.png",
+        "date": "5 Dec 2026",
+        "categoryLabel": "Anime",
+        "title": "Kaketa Tsuki no Mercedes estrena tercer adelanto para enero de 2027",
+        "description": "Mercedes de la luna menguante estrena su tercer adelanto y confirma a East Of Eden y Nagi Yanagi rumbo al 10 de enero de 2027.",
+        "href": "articulos/kaketa-tsuki-no-mercedes-001.html"
+    },
+    {
+        "category": "anime",
+        "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/murcielago-004-1.png",
+        "date": "5 Dec 2026",
+        "categoryLabel": "Anime",
+        "title": "El anime Murciélago llega el 9 de enero de 2027 con tráiler principal",
+        "description": "El anime Murciélago se estrena el 9 de enero de 2027 con tráiler principal, tema de ALI y las voces de Nichika Omori y Yo Taichi.",
+        "href": "articulos/murcielago-004.html"
+    },
+    {
+        "category": "anime",
         "img": "https://raw.githubusercontent.com/LeoLaRata35/e-radiomagazine/main/assets/senren-banka-1.png",
         "date": "4 Dec 2026",
         "categoryLabel": "Anime",
