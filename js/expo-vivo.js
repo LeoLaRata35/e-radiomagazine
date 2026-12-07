@@ -81,10 +81,11 @@
         var now = pyNow();
         mins = now.getUTCHours() * 60 + now.getUTCMinutes();
         var month = now.getUTCMonth() + 1, date = now.getUTCDate();
-        // Sábado 5 = día 1, Domingo 6 = día 2 (y días posteriores día 2).
+        // Sábado 5 = día 1, Domingo 6 = día 2. Después del 6 el evento ya terminó.
         if (month === 12 && date === 5) day = 1;
         else if (month === 12 && date < 5) day = 1;
         else day = 2;
+        if (month === 12 && date > 6) mins = 24 * 60;
         // Pasada la última actividad del día 1, la jornada se da por cerrada.
         if (day === 1 && mins >= 21 * 60) mins = 24 * 60;
       }

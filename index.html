@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/expo-vivo.css?v=8">
+  <link rel="stylesheet" href="css/tga-vivo.css?v=1">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-X9HCBF8HCM"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-X9HCBF8HCM');</script>
 </head>
@@ -101,46 +101,47 @@
     </div>
   </section>
 
-  <section class="expo-live-wrap" aria-label="Expo Anime: cronología y cobertura en vivo">
-    <div class="expo-live">
+  <section class="tga-live-wrap" aria-label="The Game Awards 2026: cuenta regresiva y videoreacción en vivo">
+    <div class="tga-live">
 
-      <div class="expo-live__info">
-        <div class="expo-live__brand">
-          <img class="expo-live__logo" src="assets/expo-anime-logo.png" alt="Expo Anime" width="351" height="232">
-          <img class="expo-live__mascots" src="assets/expo/mascotas-en-vivo.png" alt="Mascotas de Expo Anime grabando con el celular" width="1000" height="558">
+      <div class="tga-live__info">
+        <div class="tga-live__brand">
+          <img class="tga-live__logo" src="assets/tga/logo-plata.webp" alt="The Game Awards" width="1280" height="436">
+          <img class="tga-live__trophy" src="assets/tga/trofeo.webp" alt="Trofeo de The Game Awards" width="521" height="573">
         </div>
-        <div class="expo-live__now-box">
-          <p class="expo-live__day" id="expoDay">DÍA 1</p>
-          <p class="expo-live__date" id="expoDate">Sábado 5 de diciembre</p>
-          <h2 class="expo-live__heading">Realizando<br>ahora</h2>
-          <div class="expo-live__now" id="expoNow">
-            <span class="expo-live__now-time" id="expoNowTime">10:00 – 11:00</span>
-            <span class="expo-live__now-name" id="expoNowName">Apertura</span>
-            <span class="expo-live__now-note" id="expoNowNote" hidden></span>
+        <div class="tga-live__now-box">
+          <p class="tga-live__day">THE GAME AWARDS 2026</p>
+          <p class="tga-live__date">Jueves 10 de diciembre · 20:00 (Paraguay)</p>
+          <h2 class="tga-live__heading" id="tgaHeading">Faltan</h2>
+          <div class="tga-live__countdown" id="tgaCountdown">
+            <div class="tga-live__unit"><span class="tga-live__num" id="tgaDays">--</span><span class="tga-live__label">Días</span></div>
+            <div class="tga-live__unit"><span class="tga-live__num" id="tgaHours">--</span><span class="tga-live__label">Horas</span></div>
+            <div class="tga-live__unit"><span class="tga-live__num" id="tgaMins">--</span><span class="tga-live__label">Min</span></div>
+            <div class="tga-live__unit"><span class="tga-live__num" id="tgaSecs">--</span><span class="tga-live__label">Seg</span></div>
           </div>
-          <p class="expo-live__next" id="expoNext">Próximo: 11:00 · Proyección de película</p>
+          <p class="tga-live__next" id="tgaNext">La gala arranca a las <strong>21:30</strong> · Videoreacción en vivo con Luchitosama</p>
         </div>
       </div>
 
-      <div class="expo-live__stream">
-        <h2 class="expo-live__stream-title">
-          <span class="expo-live__stream-label">Cobertura en vivo</span>
-          <span class="expo-live__badge" id="streamBadge">
-            <span class="expo-live__badge-dot" aria-hidden="true"></span>
-            <span id="streamBadgeText">Mañana</span>
+      <div class="tga-live__stream">
+        <h2 class="tga-live__stream-title">
+          <span class="tga-live__stream-label">Videoreacción en vivo</span>
+          <span class="tga-live__badge" id="tgaBadge">
+            <span class="tga-live__badge-dot" aria-hidden="true"></span>
+            <span id="tgaBadgeText">En 3 días</span>
           </span>
         </h2>
-        <div class="expo-live__video">
+        <div class="tga-live__video">
           <iframe
-            id="ytFrame"
-            src="https://www.youtube.com/embed/t-KtoEUz-Yw?rel=0"
-            title="Cobertura en vivo de E-Radio Magazine desde la Expo Anime 2026"
+            id="tgaFrame"
+            title="Videoreacción de The Game Awards 2026 con Luchitosama"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen></iframe>
-          <div class="expo-live__cover" id="streamCover" hidden>
-            <p class="expo-live__cover-kicker">Cobertura en vivo</p>
-            <p class="expo-live__cover-time">Domingo 6 · 16:00</p>
-            <p class="expo-live__cover-note">La señal aparece acá en cuanto empiece la transmisión</p>
+          <div class="tga-live__cover" id="tgaCover">
+            <p class="tga-live__cover-kicker" id="tgaCoverKicker">Videoreacción</p>
+            <p class="tga-live__cover-time" id="tgaCoverTime">Jueves 10 · 20:00</p>
+            <p class="tga-live__cover-note" id="tgaCoverNote">La señal aparece acá cuando arranque el directo</p>
+            <a class="tga-live__cover-link" href="https://www.youtube.com/@Luchitosama4" target="_blank" rel="noopener">Canal de Luchitosama</a>
           </div>
         </div>
       </div>
@@ -447,6 +448,6 @@
     </div>
   </footer>
   <script src="js/main.js?v=20261208"></script>
-  <script src="js/expo-vivo.js?v=5"></script>
+  <script src="js/tga-vivo.js?v=1"></script>
 </body>
 </html>

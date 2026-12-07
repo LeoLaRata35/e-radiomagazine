@@ -1,0 +1,355 @@
+/* Panel The Game Awards 2026 — mismo esquema que Expo Anime, en plata metalizada */
+.tga-live-wrap {
+  max-width: 1200px;
+  margin: .5rem auto 3rem;
+  padding: 0 1rem;
+}
+
+.tga-live {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #eef1f6;
+}
+
+/* Panel izquierdo: logo + cuenta regresiva */
+.tga-live__info {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(16px, 2.4vw, 30px);
+  display: grid;
+  grid-template-columns: minmax(110px, 40%) 1fr;
+  gap: clamp(10px, 2vw, 26px);
+  align-items: stretch;
+  border-radius: 20px;
+  border: 1px solid rgba(200, 212, 230, .34);
+  background:
+    linear-gradient(150deg, rgba(148, 160, 178, .30) 0%, rgba(12, 14, 19, .94) 68%),
+    rgba(20, 23, 30, .86);
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, .55),
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    inset 0 0 70px rgba(190, 205, 225, .07);
+  backdrop-filter: blur(10px);
+}
+.tga-live__info::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 0% 0%, rgba(226, 234, 245, .14), transparent 58%);
+  pointer-events: none;
+}
+
+.tga-live__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.tga-live__logo {
+  width: 100%;
+  max-width: 190px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 14px rgba(220, 232, 248, .30));
+}
+.tga-live__trophy {
+  width: 100%;
+  max-width: 132px;
+  height: auto;
+  margin: auto auto 0;
+  padding-top: 10px;
+  display: block;
+  filter: drop-shadow(0 0 18px rgba(210, 225, 245, .28));
+}
+
+.tga-live__now-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+}
+.tga-live__day {
+  margin: 0 0 .15rem;
+  font-size: clamp(15px, 1.9vw, 26px);
+  font-weight: 900;
+  letter-spacing: .06em;
+  line-height: 1.1;
+  background: linear-gradient(100deg, #ffffff 0%, #cfd7e3 45%, #8e99a9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 14px rgba(214, 228, 246, .35));
+}
+.tga-live__date {
+  margin: 0 0 .9rem;
+  font-size: clamp(10px, .95vw, 13px);
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #9fa8b8;
+}
+.tga-live__heading {
+  margin: 0;
+  font-size: clamp(16px, 1.9vw, 26px);
+  font-weight: 900;
+  line-height: 1.08;
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  color: #f4f7fb;
+  text-shadow: 0 0 18px rgba(210, 226, 245, .35);
+}
+
+/* Cuenta regresiva */
+.tga-live__countdown {
+  margin-top: clamp(10px, 1.4vw, 18px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(6px, .8vw, 10px);
+}
+.tga-live__unit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(8px, 1vw, 12px) 4px;
+  border-radius: 12px;
+  border: 1px solid rgba(198, 210, 228, .30);
+  background:
+    linear-gradient(160deg, rgba(232, 240, 250, .16) 0%, rgba(28, 32, 40, .82) 55%, rgba(14, 16, 21, .92) 100%);
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, .35),
+    inset 0 1px 0 rgba(255, 255, 255, .22),
+    inset 0 -1px 0 rgba(0, 0, 0, .55);
+  overflow: hidden;
+}
+.tga-live__unit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .13) 45%, transparent 60%);
+  pointer-events: none;
+}
+.tga-live__num {
+  display: block;
+  font-size: clamp(22px, 3vw, 40px);
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+  background: linear-gradient(180deg, #ffffff 0%, #dfe6ef 42%, #98a4b5 78%, #6d7787 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .55));
+}
+.tga-live__label {
+  display: block;
+  margin-top: .35rem;
+  font-size: clamp(8px, .78vw, 10px);
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #949eae;
+}
+
+.tga-live__next {
+  margin: .8rem 0 0;
+  font-size: clamp(10px, 1vw, 12px);
+  font-weight: 600;
+  letter-spacing: .05em;
+  line-height: 1.5;
+  color: #9aa4b4;
+}
+.tga-live__next strong { color: #e9eff8; font-weight: 800; }
+
+/* Panel derecho: transmisión */
+.tga-live__stream {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(16px, 2.2vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.4vw, 16px);
+  border-radius: 20px;
+  border: 1px solid rgba(200, 212, 230, .34);
+  background:
+    linear-gradient(150deg, rgba(120, 132, 150, .26) 0%, rgba(12, 14, 19, .94) 70%),
+    rgba(20, 23, 30, .86);
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, .55),
+    inset 0 1px 0 rgba(255, 255, 255, .14),
+    inset 0 0 70px rgba(190, 205, 225, .06);
+  backdrop-filter: blur(10px);
+}
+.tga-live__stream::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 100% 0%, rgba(214, 228, 246, .13), transparent 55%);
+  pointer-events: none;
+}
+.tga-live__stream > * { position: relative; z-index: 1; }
+
+.tga-live__stream-title {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .5em .6em;
+  text-align: center;
+  font-size: clamp(15px, 1.9vw, 27px);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+.tga-live__stream-label {
+  white-space: nowrap;
+  background: linear-gradient(100deg, #ffffff 0%, #dbe3ee 50%, #9aa5b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Insignia En vivo / En X días */
+.tga-live__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  padding: .28em .75em;
+  border-radius: 999px;
+  font-size: .45em;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: #e7edf6;
+  border: 1px solid rgba(205, 218, 236, .45);
+  background: rgba(205, 218, 236, .10);
+  box-shadow: 0 0 16px rgba(205, 218, 236, .16);
+  white-space: nowrap;
+  transition: color .3s ease, background .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.tga-live__badge-dot {
+  width: .6em;
+  height: .6em;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  flex: 0 0 auto;
+}
+.tga-live__badge.is-now {
+  color: #1a0b0e;
+  border-color: rgba(255, 235, 235, .6);
+  background: linear-gradient(135deg, #ffffff, #cfd8e5);
+  box-shadow: 0 0 22px rgba(255, 255, 255, .55);
+}
+.tga-live__badge.is-now .tga-live__badge-dot {
+  background: #e02434;
+  box-shadow: 0 0 10px #ff2b3d;
+  animation: tgaBlink 1.4s ease-in-out infinite;
+}
+@keyframes tgaBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .35; transform: scale(.75); }
+}
+
+/* Video */
+.tga-live__video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid rgba(200, 212, 230, .40);
+  box-shadow: 0 0 26px rgba(190, 208, 230, .18), 0 10px 26px rgba(0, 0, 0, .5);
+  margin-top: auto;
+}
+.tga-live__video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Portada mientras la señal no está al aire */
+.tga-live__cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .45rem;
+  padding: 1rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(170, 184, 204, .30), rgba(8, 9, 12, .96) 72%);
+}
+.tga-live__cover[hidden] { display: none; }
+.tga-live__cover-kicker {
+  margin: 0;
+  font-size: clamp(10px, 1vw, 12px);
+  font-weight: 700;
+  letter-spacing: .20em;
+  text-transform: uppercase;
+  color: #cfd8e5;
+}
+.tga-live__cover-time {
+  margin: 0;
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(214, 228, 246, .45);
+}
+.tga-live__cover-note {
+  margin: 0;
+  font-size: clamp(10px, .95vw, 12px);
+  color: #98a2b2;
+}
+.tga-live__cover-link {
+  margin-top: .35rem;
+  display: inline-block;
+  padding: .4rem 1rem;
+  border-radius: 999px;
+  font-size: clamp(10px, .9vw, 12px);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #0f1116;
+  background: linear-gradient(135deg, #ffffff, #c9d3e0);
+  box-shadow: 0 0 18px rgba(214, 228, 246, .30);
+}
+.tga-live__cover-link:hover { background: linear-gradient(135deg, #ffffff, #e6edf6); }
+
+@media (max-width: 820px) {
+  .tga-live { grid-template-columns: 1fr; }
+  .tga-live__info {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+  .tga-live__brand { flex-direction: row; align-items: center; gap: 10px; }
+  .tga-live__logo { max-width: 110px; }
+  .tga-live__trophy { max-width: 70px; margin: 0; padding-top: 0; }
+  .tga-live__now-box { text-align: left; }
+  .tga-live__date { margin-bottom: .5rem; }
+  .tga-live__stream-title { justify-content: flex-start; text-align: left; }
+  .tga-live__video { margin-top: 0; }
+}
+
+@media (max-width: 520px) {
+  .tga-live__info { grid-template-columns: 1fr; }
+  .tga-live__brand { justify-content: space-between; }
+  .tga-live__logo { max-width: 120px; }
+  .tga-live__trophy { max-width: 84px; }
+  .tga-live__now-box { text-align: center; }
+  .tga-live__stream-title { justify-content: center; text-align: center; }
+}
