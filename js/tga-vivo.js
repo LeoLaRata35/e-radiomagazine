@@ -1,6 +1,6 @@
 (function () {
   // The Game Awards 2026: jueves 10 de diciembre, 20:00 de Paraguay (UTC-3).
-  // A esa hora arranca la videoreacción de Luchitosama; la gala oficial empieza 21:30.
+  // Preshow a las 20:00 y videoreacción (React) de Luchitosama a las 21:00.
   var TARGET = new Date('2026-12-10T20:00:00-03:00').getTime();
   var LIVE_HOURS = 6; // ventana en la que el directo sigue disponible
   var LIVE_END = TARGET + LIVE_HOURS * 3600000;
@@ -62,10 +62,10 @@
       elHeading.textContent = 'Faltan';
       var d = Math.ceil(remain / 86400000);
       setBadge(d <= 1 ? 'Mañana' : 'En ' + d + ' días', false);
-      elNext.innerHTML = 'La gala arranca a las <strong>21:30</strong> · Videoreacción en vivo con Luchitosama';
+      elNext.innerHTML = 'Preshow <strong>20:00</strong> · React <strong>21:00</strong> (hora de Paraguay)';
       elCover.hidden = false;
       elCoverKicker.textContent = 'Videoreacción';
-      elCoverTime.textContent = 'Jueves 10 · 20:00';
+      elCoverTime.textContent = 'Jueves 10 · Preshow 20:00';
       elCoverNote.textContent = 'La señal aparece acá cuando arranque el directo';
       return;
     }
@@ -76,7 +76,7 @@
       elHeading.hidden = false;
       elHeading.textContent = 'En vivo ahora';
       setBadge('En vivo', true);
-      elNext.innerHTML = 'Videoreacción de The Game Awards 2026 con <strong>Luchitosama</strong>';
+      elNext.innerHTML = 'React en vivo de The Game Awards 2026 con <strong>Luchitosama</strong>' + (now < TARGET + 3600000 ? ' · arranca a las <strong>21:00</strong>' : '');
       startLive();
       return;
     }
